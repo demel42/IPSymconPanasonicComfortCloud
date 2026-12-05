@@ -3,7 +3,6 @@
 		"de": {
 			"__function__": "DeviceTypeMapping",
 			"Air conditioner (chest unit)": "Klimaanlage (Truhengerät)",
-			"Heat pump": "Wärmepumpe",
 			"Air conditioner (wall unit)": "Klimaanlage (Wandgerät)",
 			"Unknown type": "Unbekannter Typ",
 
@@ -54,37 +53,6 @@
 			"On": "Ein",
 			"Mode G": "Modus G",
 			"All": "Alle",
-
-			"__variableprofile__": "PanasonicCloud.OperationMode_ASC",
-			"Off": "Aus",
-			"Heat": "Heizen",
-			"Cool": "Kühlen",
-			"Automatic heating": "Heizautomatik",
-			"Automatic cooling": "Kühlautomatik",
-
-			"__variableprofile__": "PanasonicCloud.SpecialMode_ASC",
-			"Normal": "Normal",
-			"Eco": "Öko",
-			"Comfort": "Komfort",
-
-			"__variableprofile__": "PanasonicCloud.DeviceActivity_ASC",
-			"Off": "Aus",
-			"Idle": "Leerlauf",
-			"Heating": "Aufheizen",
-			"Cooling": "Abkühlen",
-			"Heating water": "Wasser aufheizen",
-
-			"__variableprofile__": "PanasonicCloud.QuietMode_ASC",
-			"Off": "Aus",
-			"Level 1": "Stufe 1",
-			"Level 2": "Stufe 2",
-			"Level 3": "Stufe 3",
-
-			"__variableprofile__": "PanasonicCloud.PowerMode_ASC",
-			"Off": "Aus",
-			"30m on": "30m ein",
-			"60m on": "60m ein",
-			"90m on": "90m ein",
 
 			"__status__": "",
 			"Instance is inactive (unauthorized)": "Instanz ist inaktiv (Authorisierung fehlerhaft)",

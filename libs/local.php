@@ -99,34 +99,6 @@ trait PanasonicCloudLocalLib
     public static $INSIDE_CLEANING_OFF = 1;
     public static $INSIDE_CLEANING_ON = 2;
 
-    // Aquarea smart cloud
-
-    public static $OPERATION_MODE_ASC_OFF = 0;
-    public static $OPERATION_MODE_ASC_HEAT = 1;
-    public static $OPERATION_MODE_ASC_COOL = 2;
-    public static $OPERATION_MODE_ASC_AUTO_HEAT = 3;
-    public static $OPERATION_MODE_ASC_AUTO_COOL = 4;
-
-    public static $WORKING_MODE_ASC_NORMAL = 0;
-    public static $WORKING_MODE_ASC_ECO = 1;
-    public static $WORKING_MODE_ASC_COMFORT = 2;
-
-    public static $DEVICE_ACTIVITY_ASC_OFF = 0;
-    public static $DEVICE_ACTIVITY_ASC_IDLE = 1;
-    public static $DEVICE_ACTIVITY_ASC_HEATING = 2;
-    public static $DEVICE_ACTIVITY_ASC_COOLING = 3;
-    public static $DEVICE_ACTIVITY_ASC_HEATING_WATER = 4;
-
-    public static $QUIET_MODE_ASC_OFF = 0;
-    public static $QUIET_MODE_ASC_LEVEL1 = 1;
-    public static $QUIET_MODE_ASC_LEVEL2 = 2;
-    public static $QUIET_MODE_ASC_LEVEL3 = 3;
-
-    public static $POWER_MODE_ASC_OFF = 0;
-    public static $POWER_MODE_ASC_30M = 1;
-    public static $POWER_MODE_ASC_60M = 2;
-    public static $POWER_MODE_ASC_90M = 3;
-
     private function InstallVarProfiles(bool $reInstall = false)
     {
         if ($reInstall) {
@@ -205,52 +177,10 @@ trait PanasonicCloudLocalLib
         $this->CreateVarProfile('PanasonicCloud.Temperature', VARIABLETYPE_FLOAT, ' °C', 16, 30, 0.5, 1, 'Temperature', [], $reInstall);
 
         $this->CreateVarProfile('PanasonicCloud.Energy', VARIABLETYPE_FLOAT, ' kWh', 0, 0, 0, 1, '', [], $reInstall);
-
-        $associations = [
-            ['Wert' => self::$OPERATION_MODE_ASC_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_ASC_HEAT, 'Name' => $this->Translate('Heat'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_ASC_COOL, 'Name' => $this->Translate('Cool'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_ASC_AUTO_HEAT, 'Name' => $this->Translate('Automatic heating'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_ASC_AUTO_COOL, 'Name' => $this->Translate('Automatic cooling'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.OperationMode_ASC', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self::$WORKING_MODE_ASC_NORMAL, 'Name' => $this->Translate('Normal'), 'Farbe' => -1],
-            ['Wert' => self::$WORKING_MODE_ASC_ECO, 'Name' => $this->Translate('Eco'), 'Farbe' => -1],
-            ['Wert' => self::$WORKING_MODE_ASC_COMFORT, 'Name' => $this->Translate('Comfort'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.WorkingMode_ASC', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self::$DEVICE_ACTIVITY_ASC_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => self::$DEVICE_ACTIVITY_ASC_IDLE, 'Name' => $this->Translate('Idle'), 'Farbe' => -1],
-            ['Wert' => self::$DEVICE_ACTIVITY_ASC_HEATING, 'Name' => $this->Translate('Heating'), 'Farbe' => -1],
-            ['Wert' => self::$DEVICE_ACTIVITY_ASC_COOLING, 'Name' => $this->Translate('Cooling'), 'Farbe' => -1],
-            ['Wert' => self::$DEVICE_ACTIVITY_ASC_HEATING_WATER, 'Name' => $this->Translate('Heating water'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.DeviceActivity_ASC', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self::$QUIET_MODE_ASC_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => self::$QUIET_MODE_ASC_LEVEL1, 'Name' => $this->Translate('Level 1'), 'Farbe' => -1],
-            ['Wert' => self::$QUIET_MODE_ASC_LEVEL2, 'Name' => $this->Translate('Level 2'), 'Farbe' => -1],
-            ['Wert' => self::$QUIET_MODE_ASC_LEVEL3, 'Name' => $this->Translate('Level 3'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.QuietMode_ASC', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self::$POWER_MODE_ASC_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => self::$POWER_MODE_ASC_30M, 'Name' => $this->Translate('30m on'), 'Farbe' => -1],
-            ['Wert' => self::$POWER_MODE_ASC_60M, 'Name' => $this->Translate('60m on'), 'Farbe' => -1],
-            ['Wert' => self::$POWER_MODE_ASC_90M, 'Name' => $this->Translate('90m on'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.PowerMode_ASC', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
     }
 
     public static $DEVICE_TYPE_UNKNOWN = 0;
     public static $DEVICE_TYPE_AIR_CONDITIONER_CHEST = 1;
-    public static $DEVICE_TYPE_HEAT_PUMP = 2;
     public static $DEVICE_TYPE_AIR_CONDITIONER_WALL = 3;
 
     private function DeviceTypeMapping()
@@ -261,9 +191,6 @@ trait PanasonicCloudLocalLib
             ],
             self::$DEVICE_TYPE_AIR_CONDITIONER_CHEST => [
                 'caption' => 'Air conditioner (chest unit)',
-            ],
-            self::$DEVICE_TYPE_HEAT_PUMP => [
-                'caption' => 'Heat pump',
             ],
             self::$DEVICE_TYPE_AIR_CONDITIONER_WALL => [
                 'caption' => 'Air conditioner (wall unit)',

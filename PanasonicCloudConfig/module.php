@@ -130,9 +130,6 @@ class PanasonicCloudConfig extends IPSModule
                             case self::$DEVICE_TYPE_AIR_CONDITIONER_WALL:
                                 $guid = '{A972DA17-4989-9CAD-2680-0CB492645050}'; // PanasonicCloudDevice
                                 break;
-                            case self::$DEVICE_TYPE_HEAT_PUMP:
-                                $guid = '{7A09A576-A675-F915-B1EC-1135E6700210}'; // PanasonicCloudAquarea
-                                break;
                             default:
                                 $guid = '';
                                 break;
@@ -182,9 +179,6 @@ class PanasonicCloudConfig extends IPSModule
         $modules = [
             [
                 'guid' => '{A972DA17-4989-9CAD-2680-0CB492645050}',
-            ],
-            [
-                'guid' => '{7A09A576-A675-F915-B1EC-1135E6700210}',
             ],
         ];
         foreach ($modules as $module) {

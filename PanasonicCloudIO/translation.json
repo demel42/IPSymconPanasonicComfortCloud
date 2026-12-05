@@ -7,6 +7,10 @@
 			"Username must be specified": "Benutzerkennung muss angegeben sein",
 			"Password must be specified": "Passwort muss angegeben sein",
 
+			"__function__": "CheckModuleUpdate",
+			"Delete unused variableprofiles of the Aquarea Smart Cloud ('PanasonicCloud.*_ASC')":
+				"Unbenutzte Variablenprofile der Aquarea Smart Cloud ('PanasonicCloud.*_ASC') löschen",
+
 			"__elements__": "",
 			"Disable instance": "Instanz deaktivieren",
 
@@ -14,9 +18,6 @@
 			"User-ID (email)": "Benutzerkennung (Mail-Adresse)",
 			"Password": "Passwort",
 
-			"Inactivity logout from Aquera Smart Cloud after":
-				"Inaktivitätsabmeldung von Aquera-Smart-Cloud nach",
-			"Seconds": "Sekunden",
 
 			"Collect data of API calls": "Daten von API-Aufrufen sammeln",
 

@@ -67,7 +67,10 @@ class PanasonicCloudDevice extends IPSModule
         parent::MessageSink($timeStamp, $senderID, $message, $data);
 
         if ($message == IPS_KERNELMESSAGE && $data[0] == KR_READY) {
-            $this->SetUpdateInterval();
+            $module_disable = $this->ReadPropertyBoolean('module_disable');
+            if ($module_disable == false) {
+                $this->SetUpdateInterval();
+            }
         }
     }
 
@@ -486,7 +489,10 @@ class PanasonicCloudDevice extends IPSModule
         $data = $this->SendDataToParent(json_encode($sdata));
         $jdata = @json_decode((string) $data, true);
         $this->SendDebug(__FUNCTION__, 'jdata=' . print_r($jdata, true), 0);
-        if ($jdata === false) {
+        if (is_array($jdata) == false) {
+            $this->SendDebug(__FUNCTION__, 'got no device status', 0);
+            // ggf. verkürztes Intervall nach einer Aktion zurücksetzen
+            $this->SetUpdateInterval();
             return;
         }
 
@@ -525,7 +531,7 @@ class PanasonicCloudDevice extends IPSModule
         ];
         $options = [];
         foreach ($optNames as $name) {
-            $options[$name] = isset($jdata[$name]) ? $jdata[$name] : '';
+            $options[$name] = $jdata[$name] ?? '';
         }
 
         if ($options['nanoeStandAlone'] == 1) {
@@ -660,14 +666,14 @@ class PanasonicCloudDevice extends IPSModule
             $data = $this->SendDataToParent(json_encode($sdata));
             $jdata = @json_decode((string) $data, true);
             $this->SendDebug(__FUNCTION__, 'jdata=' . print_r($jdata, true), 0);
-            if ($jdata === false) {
-                return;
-            }
-
-            $energyConsumption = $this->GetArrayElem($jdata, 'energyConsumption', 0, $fnd);
-            if ($fnd) {
-                $this->SendDebug(__FUNCTION__, '... energyConsumption=' . $energyConsumption, 0);
-                $this->SaveValue('DailyEnergyConsumption', (float) $energyConsumption, $is_changed);
+            if (is_array($jdata)) {
+                $energyConsumption = $this->GetArrayElem($jdata, 'energyConsumption', 0, $fnd);
+                if ($fnd) {
+                    $this->SendDebug(__FUNCTION__, '... energyConsumption=' . $energyConsumption, 0);
+                    $this->SaveValue('DailyEnergyConsumption', (float) $energyConsumption, $is_changed);
+                }
+            } else {
+                $this->SendDebug(__FUNCTION__, 'got no energy consumption', 0);
             }
         }
 
@@ -1014,7 +1020,7 @@ class PanasonicCloudDevice extends IPSModule
         }
 
         $options = json_decode($this->ReadAttributeString('device_options'), true);
-        if (isset($map['nanoe']) && $options[$map['nanoe']] != 1) {
+        if (is_array($options) && isset($options['nanoe']) && $options['nanoe'] !== '' && $options['nanoe'] != 1) {
             $this->SendDebug(__FUNCTION__, 'nanoe X-technology is not avail on this device', 0);
             return false;
         }
