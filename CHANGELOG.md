@@ -1,6 +1,6 @@
 # Versions-Historie
 
-- 3.0 @ 05.12.2026 14:04
+- 3.0 @ 07.12.2026 12:50
   - Änderung: Unterstützung der Aquarea-Wärmepumpen (Aquarea Smart Cloud) entfernt – sie hat nie zuverlässig funktioniert.
     Das Modul „PanasonicCloudAquarea“ entfällt; vorhandene Instanzen davon bitte vorher löschen.
     Im I/O entfällt die Einstellung „Inaktivitätsabmeldung von Aquarea-Smart-Cloud“; die Variablenprofile 'PanasonicCloud.*_ASC' werden beim Abschluss des Updates gelöscht.
@@ -12,6 +12,7 @@
   - Fix: bei IPS-Neustart wird der Aktualisierungs-Timer für deaktivierte Geräte-Instanzen nicht mehr gesetzt
   - Änderung: Versions-Historie aus dem README in CHANGELOG.md verschoben
   - Fix: Mindestversion im README auf 6.2 korrigiert (wie in library.json)
+  - Fix: Schreibfehler in der Dokumentation
   - interne Änderungen
     - GitHub-Action (Style-Check) entfernt
     - Zufallswerte der Anmeldung (PKCE) per random_int()
@@ -32,14 +33,14 @@
   - update submodule CommonStubs
 
 - 2.6 @ 04.08.2025 10:14
-  - Fix: neue Version der APІ (App-Version 3.0.0).
+  - Fix: neue Version der API (App-Version 3.0.0).
     Die App-Version wird in der API abgeprüft, wird aber häufig geändert, ohne das es funktionelle Änderungen in der API gibt; daher hole ich die App-Version beim Login aus der Seite der Panasonic-App im Google-Store
 
 - 2.5 @ 02.07.2025 10:41
-  - Fix: neue Version der APІ (App-Version 2.2.0)
+  - Fix: neue Version der API (App-Version 2.2.0)
 
 - 2.4 @ 08.05.2025 15:57
-  - Fix: neue Version der APІ (App-Version 2.1.0)
+  - Fix: neue Version der API (App-Version 2.1.0)
 
 - 2.3 @ 28.12.2024 06:58
   - Verbesserung: Gerätetyp 1 wird nun unterstützt, vermutlich sind das die "Mini-Standtruhen"
@@ -52,7 +53,7 @@
   - Fix: neue Version der API mit geändertem Zugriffsverfahren
 
 - 2.1 @ 26.07.2024 11:17
-  - Fix: neue Version der APІ
+  - Fix: neue Version der API
   - update submodule CommonStubs
 
 - 2.0 @ 22.06.2024 17:46
