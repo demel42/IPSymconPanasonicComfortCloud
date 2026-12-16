@@ -46,14 +46,14 @@ class PanasonicCloudDevice extends IPSModule
         $this->RegisterPropertyInteger('short_action_refresh_delay', 3);
         $this->RegisterPropertyInteger('long_action_refresh_delay', 4);
 
+        $this->RegisterPresentationProperty();
+
         $this->RegisterAttributeString('device_options', '');
         $this->RegisterAttributeString('target_temperature', '');
         $this->RegisterAttributeString('external_update_interval', '');
 
         $this->RegisterAttributeString('UpdateInfo', json_encode([]));
         $this->RegisterAttributeString('ModuleStats', json_encode([]));
-
-        $this->InstallVarProfiles(false);
 
         $this->ConnectParent('{FA9B3ACC-2056-06B5-4DA6-0C7D375A89FB}');
 
@@ -146,7 +146,9 @@ class PanasonicCloudDevice extends IPSModule
             if (IPS_VariableProfileExists('PanasonicCloud.AirflowHorizontal')) {
                 IPS_DeleteVariableProfile('PanasonicCloud.AirflowHorizontal');
             }
-            $this->InstallVarProfiles(false);
+            if ($this->UsePresentation() == false) {
+                $this->InstallVarProfiles(false);
+            }
         }
 
         if ($this->version2num($oldInfo) < $this->version2num('1.7.1')) {
@@ -157,14 +159,18 @@ class PanasonicCloudDevice extends IPSModule
             if (IPS_VariableProfileExists('PanasonicCloud.EcoMode')) {
                 IPS_DeleteVariableProfile('PanasonicCloud.EcoMode');
             }
-            $this->InstallVarProfiles(false);
+            if ($this->UsePresentation() == false) {
+                $this->InstallVarProfiles(false);
+            }
         }
 
         if ($this->version2num($oldInfo) < $this->version2num('1.20')) {
             if (IPS_VariableProfileExists('PanasonicCloud.Temperature')) {
                 IPS_DeleteVariableProfile('PanasonicCloud.Temperature');
             }
-            $this->InstallVarProfiles(false);
+            if ($this->UsePresentation() == false) {
+                $this->InstallVarProfiles(false);
+            }
         }
 
         return '';
@@ -194,19 +200,24 @@ class PanasonicCloudDevice extends IPSModule
             return;
         }
 
+        // Variablenprofile nur ohne Darstellungen anlegen; vorhandene bleiben erhalten
+        if ($this->UsePresentation() == false) {
+            $this->InstallVarProfiles(false);
+        }
+
         $vpos = 1;
 
-        $this->MaintainVariable('Operate', $this->Translate('Operate'), VARIABLETYPE_BOOLEAN, 'PanasonicCloud.Operate', $vpos++, true);
+        $this->CommonMaintainVariable('Operate', $this->Translate('Operate'), VARIABLETYPE_BOOLEAN, 'PanasonicCloud.Operate', $vpos++, true, true);
         $this->MaintainAction('Operate', true);
 
-        $this->MaintainVariable('OperationMode', $this->Translate('Operation mode'), VARIABLETYPE_INTEGER, 'PanasonicCloud.OperationMode', $vpos++, true);
+        $this->CommonMaintainVariable('OperationMode', $this->Translate('Operation mode'), VARIABLETYPE_INTEGER, 'PanasonicCloud.OperationMode', $vpos++, true, true);
 
-        $this->MaintainVariable('EcoMode', $this->Translate('Eco mode'), VARIABLETYPE_INTEGER, 'PanasonicCloud.EcoMode', $vpos++, true);
-        $this->MaintainVariable('TargetTemperature', $this->Translate('Target temperature'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Temperature', $vpos++, true);
-        $this->MaintainVariable('ActualTemperature', $this->Translate('Actual temperature'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Temperature', $vpos++, true);
-        $this->MaintainVariable('OutsideTemperature', $this->Translate('Outside temperature'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Temperature', $vpos++, true);
+        $this->CommonMaintainVariable('EcoMode', $this->Translate('Eco mode'), VARIABLETYPE_INTEGER, 'PanasonicCloud.EcoMode', $vpos++, true, true);
+        $this->CommonMaintainVariable('TargetTemperature', $this->Translate('Target temperature'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Temperature', $vpos++, true, true);
+        $this->CommonMaintainVariable('ActualTemperature', $this->Translate('Actual temperature'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Temperature', $vpos++, true, false);
+        $this->CommonMaintainVariable('OutsideTemperature', $this->Translate('Outside temperature'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Temperature', $vpos++, true, false);
 
-        $this->MaintainVariable('FanSpeed', $this->Translate('Fan speed'), VARIABLETYPE_INTEGER, 'PanasonicCloud.FanSpeed', $vpos++, true);
+        $this->CommonMaintainVariable('FanSpeed', $this->Translate('Fan speed'), VARIABLETYPE_INTEGER, 'PanasonicCloud.FanSpeed', $vpos++, true, true);
 
         $airflow_swing = $this->ReadPropertyInteger('airflow_swing');
         switch ($airflow_swing) {
@@ -224,22 +235,22 @@ class PanasonicCloudDevice extends IPSModule
                 break;
         }
 
-        $this->MaintainVariable('AirflowVertical', $this->Translate('Vertical direction'), VARIABLETYPE_INTEGER, 'PanasonicCloud.AirflowVertical', $vpos++, $with_vertical);
-        $this->MaintainVariable('AirflowHorizontal', $this->Translate('Horizontal direction'), VARIABLETYPE_INTEGER, 'PanasonicCloud.AirflowHorizontal', $vpos++, $with_horizontal);
+        $this->CommonMaintainVariable('AirflowVertical', $this->Translate('Vertical direction'), VARIABLETYPE_INTEGER, 'PanasonicCloud.AirflowVertical', $vpos++, $with_vertical, true);
+        $this->CommonMaintainVariable('AirflowHorizontal', $this->Translate('Horizontal direction'), VARIABLETYPE_INTEGER, 'PanasonicCloud.AirflowHorizontal', $vpos++, $with_horizontal, true);
 
         $with_nanoe = $this->ReadPropertyBoolean('with_nanoe');
-        $this->MaintainVariable('NanoeMode', $this->Translate('nanoe X-function'), VARIABLETYPE_INTEGER, 'PanasonicCloud.NanoeMode', $vpos++, $with_nanoe);
+        $this->CommonMaintainVariable('NanoeMode', $this->Translate('nanoe X-function'), VARIABLETYPE_INTEGER, 'PanasonicCloud.NanoeMode', $vpos++, $with_nanoe, true);
 
         $vpos = 20;
         $with_energy = $this->ReadPropertyBoolean('with_energy');
-        $this->MaintainVariable('DailyEnergyConsumption', $this->Translate('Daily energy consumption'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Energy', $vpos++, $with_energy);
+        $this->CommonMaintainVariable('DailyEnergyConsumption', $this->Translate('Daily energy consumption'), VARIABLETYPE_FLOAT, 'PanasonicCloud.Energy', $vpos++, $with_energy, false);
         if ($with_energy) {
             $this->SetVariableLogging('DailyEnergyConsumption', 1 /* Zähler */);
         }
 
         $vpos = 90;
-        $this->MaintainVariable('LastSync', $this->Translate('Last synchronisation'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true);
-        $this->MaintainVariable('LastUpdate', $this->Translate('Last update'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true);
+        $this->CommonMaintainVariable('LastSync', $this->Translate('Last synchronisation'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true, false);
+        $this->CommonMaintainVariable('LastUpdate', $this->Translate('Last update'), VARIABLETYPE_INTEGER, '~UnixTimestamp', $vpos++, true, false);
 
         $module_disable = $this->ReadPropertyBoolean('module_disable');
         if ($module_disable) {
@@ -382,11 +393,9 @@ class PanasonicCloudDevice extends IPSModule
             ],
         ];
 
-        $formElements[] = [
-            'type'    => 'CheckBox',
-            'name'    => 'log_no_parent',
-            'caption' => 'Generate message when the gateway is inactive',
-        ];
+        $formElements[] = $this->GetPresentationFormItem();
+
+        $formElements = array_merge($formElements, $this->GetLoggingDebugFormElements());
 
         return $formElements;
     }
@@ -398,7 +407,7 @@ class PanasonicCloudDevice extends IPSModule
         if ($this->GetStatus() == self::$IS_UPDATEUNCOMPLETED) {
             $formActions[] = $this->GetCompleteUpdateFormAction();
 
-            $formActions[] = $this->GetInformationFormAction();
+            $formActions[] = $this->GetInformationFormItem();
             $formActions[] = $this->GetReferencesFormAction();
 
             return $formActions;
@@ -416,6 +425,7 @@ class PanasonicCloudDevice extends IPSModule
             'expanded'  => false,
             'items'     => [
                 $this->GetInstallVarProfilesFormItem(),
+                $this->GetInformationFormItem(),
             ],
         ];
 
@@ -430,7 +440,6 @@ class PanasonicCloudDevice extends IPSModule
             ]
         ];
 
-        $formActions[] = $this->GetInformationFormAction();
         $formActions[] = $this->GetReferencesFormAction();
 
         return $formActions;

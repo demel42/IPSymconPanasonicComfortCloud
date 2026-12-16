@@ -80,8 +80,6 @@ class PanasonicCloudIO extends IPSModule
         $this->RegisterAttributeString('AccessToken_CC', '');
         $this->RegisterAttributeString('AppVersion_CC', '');
 
-        $this->InstallVarProfiles(false);
-
         $this->RegisterMessage(0, IPS_KERNELMESSAGE);
     }
 
@@ -204,11 +202,7 @@ class PanasonicCloudIO extends IPSModule
             ],
         ];
 
-        $formElements[] = [
-            'type'    => 'CheckBox',
-            'name'    => 'collectApiCallStats',
-            'caption' => 'Collect data of API calls'
-        ];
+        $formElements = array_merge($formElements, $this->GetLoggingDebugFormElements(true));
 
         return $formElements;
     }
@@ -220,7 +214,7 @@ class PanasonicCloudIO extends IPSModule
         if ($this->GetStatus() == self::$IS_UPDATEUNCOMPLETED) {
             $formActions[] = $this->GetCompleteUpdateFormAction();
 
-            $formActions[] = $this->GetInformationFormAction();
+            $formActions[] = $this->GetInformationFormItem();
             $formActions[] = $this->GetReferencesFormAction();
 
             return $formActions;
@@ -232,27 +226,20 @@ class PanasonicCloudIO extends IPSModule
             'onClick' => 'IPS_RequestAction(' . $this->InstanceID . ', "TestAccount", "");',
         ];
 
-        $items = [
-            $this->GetInstallVarProfilesFormItem(),
-            [
-                'type'    => 'Button',
-                'caption' => 'Clear token',
-                'onClick' => 'IPS_RequestAction(' . $this->InstanceID . ', "ClearToken", "");',
-            ],
-        ];
-        $collectApiCallStats = $this->ReadPropertyBoolean('collectApiCallStats');
-        if ($collectApiCallStats) {
-            $items[] = $this->GetApiCallStatsFormItem();
-        }
-
         $formActions[] = [
             'type'      => 'ExpansionPanel',
             'caption'   => 'Expert area',
             'expanded'  => false,
-            'items'     => $items,
+            'items'     => [
+                [
+                    'type'    => 'Button',
+                    'caption' => 'Clear token',
+                    'onClick' => 'IPS_RequestAction(' . $this->InstanceID . ', "ClearToken", "");',
+                ],
+                $this->GetInformationFormItem(),
+            ],
         ];
 
-        $formActions[] = $this->GetInformationFormAction(true);
         $formActions[] = $this->GetReferencesFormAction();
 
         return $formActions;

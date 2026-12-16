@@ -34,8 +34,6 @@ class PanasonicCloudConfig extends IPSModule
         $this->RegisterAttributeString('ModuleStats', json_encode([]));
         $this->RegisterAttributeString('DataCache', json_encode([]));
 
-        $this->InstallVarProfiles(false);
-
         $this->ConnectParent('{FA9B3ACC-2056-06B5-4DA6-0C7D375A89FB}');
     }
 
@@ -281,13 +279,21 @@ class PanasonicCloudConfig extends IPSModule
         if ($this->GetStatus() == self::$IS_UPDATEUNCOMPLETED) {
             $formActions[] = $this->GetCompleteUpdateFormAction();
 
-            $formActions[] = $this->GetInformationFormAction();
+            $formActions[] = $this->GetInformationFormItem();
             $formActions[] = $this->GetReferencesFormAction();
 
             return $formActions;
         }
 
-        $formActions[] = $this->GetInformationFormAction();
+        $formActions[] = [
+            'type'     => 'ExpansionPanel',
+            'caption'  => 'Expert area',
+            'expanded' => false,
+            'items'    => [
+                $this->GetInformationFormItem(),
+            ],
+        ];
+
         $formActions[] = $this->GetReferencesFormAction();
 
         return $formActions;

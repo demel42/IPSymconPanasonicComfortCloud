@@ -99,84 +99,249 @@ trait PanasonicCloudLocalLib
     public static $INSIDE_CLEANING_OFF = 1;
     public static $INSIDE_CLEANING_ON = 2;
 
+    private function ModuleVarProfile(string $ident)
+    {
+        switch ($ident) {
+            case 'PanasonicCloud.Operate':
+                $associations = [
+                    ['Wert' => false, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
+                    ['Wert' => true, 'Name' => $this->Translate('On'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_BOOLEAN,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.OperationMode':
+                $associations = [
+                    ['Wert' => self::$OPERATION_MODE_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
+                    ['Wert' => self::$OPERATION_MODE_DRY, 'Name' => $this->Translate('Dry'), 'Farbe' => -1],
+                    ['Wert' => self::$OPERATION_MODE_COOL, 'Name' => $this->Translate('Cool'), 'Farbe' => -1],
+                    ['Wert' => self::$OPERATION_MODE_HEAT, 'Name' => $this->Translate('Heat'), 'Farbe' => -1],
+                    ['Wert' => self::$OPERATION_MODE_FAN, 'Name' => $this->Translate('Fan'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.EcoMode':
+                $associations = [
+                    ['Wert' => self::$ECO_MODE_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
+                    ['Wert' => self::$ECO_MODE_POWERFUL, 'Name' => $this->Translate('Powerful'), 'Farbe' => -1],
+                    ['Wert' => self::$ECO_MODE_QUIET, 'Name' => $this->Translate('Quiet'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.FanSpeed':
+                $associations = [
+                    ['Wert' => self::$FAN_SPEED_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
+                    ['Wert' => self::$FAN_SPEED_LOW, 'Name' => $this->Translate('Low'), 'Farbe' => -1],
+                    ['Wert' => self::$FAN_SPEED_LOW_MIN, 'Name' => $this->Translate('Low middle'), 'Farbe' => -1],
+                    ['Wert' => self::$FAN_SPEED_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1],
+                    ['Wert' => self::$FAN_SPEED_HIGH_MID, 'Name' => $this->Translate('High middle'), 'Farbe' => -1],
+                    ['Wert' => self::$FAN_SPEED_HIGH, 'Name' => $this->Translate('High'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => 'arrows-spin',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.AirflowVertical':
+                $associations = [
+                    ['Wert' => self::$AIRFLOW_VERTICAL_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
+                    ['Wert' => self::$AIRFLOW_VERTICAL_UP, 'Name' => $this->Translate('Up'), 'Farbe' => -1, 'Icon' => 'arrow-up'],
+                    ['Wert' => self::$AIRFLOW_VERTICAL_DOWN, 'Name' => $this->Translate('Down'), 'Farbe' => -1, 'Icon' => 'arrow-down'],
+                    ['Wert' => self::$AIRFLOW_VERTICAL_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1, 'Icon' => 'arrow-right'],
+                    ['Wert' => self::$AIRFLOW_VERTICAL_UP_MID, 'Name' => $this->Translate('Up middle'), 'Farbe' => -1, 'Icon' => 'arrow-up-right'],
+                    ['Wert' => self::$AIRFLOW_VERTICAL_DOWN_MID, 'Name' => $this->Translate('Down middle'), 'Farbe' => -1, 'Icon' => 'arrow-down-right'],
+                    ['Wert' => self::$AIRFLOW_VERTICAL_IN_MOTION, 'Name' => $this->Translate('In motion'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => 'circle-location-arrow',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.AirflowHorizontal':
+                $associations = [
+                    ['Wert' => self::$AIRFLOW_HORIZONTAL_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
+                    ['Wert' => self::$AIRFLOW_HORIZONTAL_LEFT, 'Name' => $this->Translate('Left'), 'Farbe' => -1],
+                    ['Wert' => self::$AIRFLOW_HORIZONTAL_RIGHT, 'Name' => $this->Translate('Right'), 'Farbe' => -1],
+                    ['Wert' => self::$AIRFLOW_HORIZONTAL_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1],
+                    ['Wert' => self::$AIRFLOW_HORIZONTAL_RIGHT_MID, 'Name' => $this->Translate('Right middle'), 'Farbe' => -1],
+                    ['Wert' => self::$AIRFLOW_HORIZONTAL_LEFT_MID, 'Name' => $this->Translate('Left middle'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.NanoeMode':
+                $associations = [
+                    ['Wert' => self:: $NANOE_MODE_UNAVAIL, 'Name' => $this->Translate('Unavail'), 'Farbe' => -1],
+                    ['Wert' => self:: $NANOE_MODE_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
+                    ['Wert' => self:: $NANOE_MODE_ON, 'Name' => $this->Translate('On'), 'Farbe' => -1],
+                    ['Wert' => self:: $NANOE_MODE_MODE_G, 'Name' => $this->Translate('Mode G'), 'Farbe' => -1],
+                    ['Wert' => self:: $NANOE_MODE_ALL, 'Name' => $this->Translate('All'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.InsideCleaning':
+                $associations = [
+                    ['Wert' => self:: $INSIDE_CLEANING_UNAVAIL, 'Name' => $this->Translate('Unavail'), 'Farbe' => -1],
+                    ['Wert' => self:: $INSIDE_CLEANING_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
+                    ['Wert' => self:: $INSIDE_CLEANING_ON, 'Name' => $this->Translate('On'), 'Farbe' => -1],
+                ];
+                $def = [
+                    'varType'      => VARIABLETYPE_INTEGER,
+                    'suffix'       => '',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 0,
+                    'icon'         => '',
+                    'associations' => $associations,
+                ];
+                break;
+            case 'PanasonicCloud.Temperature':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' °C',
+                    'min'          => 16,
+                    'max'          => 30,
+                    'stepSize'     => 0.5,
+                    'digits'       => 1,
+                    'icon'         => 'Temperature',
+                    'associations' => [],
+                ];
+                break;
+            case 'PanasonicCloud.Energy':
+                $def = [
+                    'varType'      => VARIABLETYPE_FLOAT,
+                    'suffix'       => ' kWh',
+                    'min'          => 0,
+                    'max'          => 0,
+                    'stepSize'     => 0,
+                    'digits'       => 1,
+                    'icon'         => '',
+                    'associations' => [],
+                ];
+                break;
+            default:
+                $def = false;
+                break;
+        }
+        return $def;
+    }
+
+    private function ModuleVarProfileNames()
+    {
+        return [
+            'PanasonicCloud.Operate',
+            'PanasonicCloud.OperationMode',
+            'PanasonicCloud.EcoMode',
+            'PanasonicCloud.FanSpeed',
+            'PanasonicCloud.AirflowVertical',
+            'PanasonicCloud.AirflowHorizontal',
+            'PanasonicCloud.NanoeMode',
+            'PanasonicCloud.InsideCleaning',
+            'PanasonicCloud.Temperature',
+            'PanasonicCloud.Energy',
+        ];
+    }
+
     private function InstallVarProfiles(bool $reInstall = false)
     {
         if ($reInstall) {
             $this->SendDebug(__FUNCTION__, 'reInstall=' . $this->bool2str($reInstall), 0);
         }
 
-        $associations = [
-            ['Wert' => false, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => true, 'Name' => $this->Translate('On'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.Operate', VARIABLETYPE_BOOLEAN, '', 0, 0, 0, 0, '', $associations, $reInstall);
+        $idents = $this->ModuleVarProfileNames();
+        foreach ($idents as $ident) {
+            $def = $this->ModuleVarProfile($ident);
+            $this->CreateVarProfile($ident, $def['varType'], $def['suffix'], $def['min'], $def['max'], $def['stepSize'], $def['digits'], $def['icon'], $def['associations'], $reInstall);
+        }
+    }
 
-        $associations = [
-            ['Wert' => self::$OPERATION_MODE_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_DRY, 'Name' => $this->Translate('Dry'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_COOL, 'Name' => $this->Translate('Cool'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_HEAT, 'Name' => $this->Translate('Heat'), 'Farbe' => -1],
-            ['Wert' => self::$OPERATION_MODE_FAN, 'Name' => $this->Translate('Fan'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.OperationMode', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
+    // Darstellung statt Variablenprofil (aufgerufen von CommonMaintainVariable(), nur wenn Darstellungen gewählt sind)
+    private function ModuleMaintainVariable(string $ident, string $profile, bool $withAction)
+    {
+        // Ein/Aus des Geräts: Schalter mit Klimagerät-Symbol und blauem Leuchten
+        if ($ident == 'Operate' && $withAction) {
+            return [
+                'PRESENTATION'   => VARIABLE_PRESENTATION_SWITCH,
+                'ICON_TRUE'      => 'air-conditioner',
+                'ICON_FALSE'     => 'power-off',
+                'USE_ICON_FALSE' => false,
+                'GLOW_COLOR'     => 0x3A87FE,
+                'GLOW_INTENSITY' => 50,
+                'USAGE_TYPE'     => 0,
+            ];
+        }
 
-        $associations = [
-            ['Wert' => self::$ECO_MODE_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
-            ['Wert' => self::$ECO_MODE_POWERFUL, 'Name' => $this->Translate('Powerful'), 'Farbe' => -1],
-            ['Wert' => self::$ECO_MODE_QUIET, 'Name' => $this->Translate('Quiet'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.EcoMode', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
+        $def = $this->ModuleVarProfile($profile);
+        if ($def == false) {
+            return null;
+        }
+        $presentation = $this->VarProfile2Presentation($def, $withAction);
 
-        $associations = [
-            ['Wert' => self::$FAN_SPEED_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
-            ['Wert' => self::$FAN_SPEED_LOW, 'Name' => $this->Translate('Low'), 'Farbe' => -1],
-            ['Wert' => self::$FAN_SPEED_LOW_MIN, 'Name' => $this->Translate('Low middle'), 'Farbe' => -1],
-            ['Wert' => self::$FAN_SPEED_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1],
-            ['Wert' => self::$FAN_SPEED_HIGH_MID, 'Name' => $this->Translate('High middle'), 'Farbe' => -1],
-            ['Wert' => self::$FAN_SPEED_HIGH, 'Name' => $this->Translate('High'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.FanSpeed', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
+        // Solltemperatur: Symbol wie im Schieberegler, dort zusätzlich mit Temperatur-Farbverlauf
+        if ($ident == 'TargetTemperature' && is_array($presentation)) {
+            $presentation['ICON'] = 'temperature-half';
+            if (($presentation['PRESENTATION'] ?? '') == VARIABLE_PRESENTATION_SLIDER) {
+                $presentation['GRADIENT_TYPE'] = 1;
+            }
+        }
 
-        $associations = [
-            ['Wert' => self::$AIRFLOW_VERTICAL_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_VERTICAL_UP, 'Name' => $this->Translate('Up'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_VERTICAL_DOWN, 'Name' => $this->Translate('Down'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_VERTICAL_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_VERTICAL_UP_MID, 'Name' => $this->Translate('Up middle'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_VERTICAL_DOWN_MID, 'Name' => $this->Translate('Down middle'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_VERTICAL_IN_MOTION, 'Name' => $this->Translate('In motion'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.AirflowVertical', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self::$AIRFLOW_HORIZONTAL_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_HORIZONTAL_LEFT, 'Name' => $this->Translate('Left'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_HORIZONTAL_RIGHT, 'Name' => $this->Translate('Right'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_HORIZONTAL_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_HORIZONTAL_RIGHT_MID, 'Name' => $this->Translate('Right middle'), 'Farbe' => -1],
-            ['Wert' => self::$AIRFLOW_HORIZONTAL_LEFT_MID, 'Name' => $this->Translate('Left middle'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.AirflowHorizontal', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self:: $NANOE_MODE_UNAVAIL, 'Name' => $this->Translate('Unavail'), 'Farbe' => -1],
-            ['Wert' => self:: $NANOE_MODE_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => self:: $NANOE_MODE_ON, 'Name' => $this->Translate('On'), 'Farbe' => -1],
-            ['Wert' => self:: $NANOE_MODE_MODE_G, 'Name' => $this->Translate('Mode G'), 'Farbe' => -1],
-            ['Wert' => self:: $NANOE_MODE_ALL, 'Name' => $this->Translate('All'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.NanoeMode', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $associations = [
-            ['Wert' => self:: $INSIDE_CLEANING_UNAVAIL, 'Name' => $this->Translate('Unavail'), 'Farbe' => -1],
-            ['Wert' => self:: $INSIDE_CLEANING_OFF, 'Name' => $this->Translate('Off'), 'Farbe' => -1],
-            ['Wert' => self:: $INSIDE_CLEANING_ON, 'Name' => $this->Translate('On'), 'Farbe' => -1],
-        ];
-        $this->CreateVarProfile('PanasonicCloud.InsideCleaning', VARIABLETYPE_INTEGER, '', 0, 0, 0, 0, '', $associations, $reInstall);
-
-        $this->CreateVarProfile('PanasonicCloud.Temperature', VARIABLETYPE_FLOAT, ' °C', 16, 30, 0.5, 1, 'Temperature', [], $reInstall);
-
-        $this->CreateVarProfile('PanasonicCloud.Energy', VARIABLETYPE_FLOAT, ' kWh', 0, 0, 0, 1, '', [], $reInstall);
+        return $presentation;
     }
 
     public static $DEVICE_TYPE_UNKNOWN = 0;

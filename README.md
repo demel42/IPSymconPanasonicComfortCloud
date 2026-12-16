@@ -1,4 +1,4 @@
-[![IPS-Version](https://img.shields.io/badge/Symcon_Version-6.2+-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
+[![IPS-Version](https://img.shields.io/badge/Symcon_Version-8.0+-red.svg)](https://www.symcon.de/service/dokumentation/entwicklerbereich/sdk-tools/sdk-php/)
 ![Code](https://img.shields.io/badge/Code-PHP-blue.svg)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
@@ -20,7 +20,7 @@ Steuerung der Klimageräte, die in der Panasonic Comfort Cloud angemeldet sind.
 
 ## 2. Voraussetzungen
 
-- IP-Symcon ab Version 6.2
+- IP-Symcon ab Version 8.0
 - Account in der Panasonic Comfort Cloud zur Steuerung angemeldeter Klimageräte
 
 ## 3. Installation
@@ -87,25 +87,33 @@ Aktualisierungsintervall (in Sekunden) abweichend von der Konfiguration setzen, 
 | Benutzerkennung           | string   |              | Kennung der Panaonic Confort Cloud |
 | Kennwort                  | string   |              | Passwort der Panaonic Confort Cloud |
 |                           |          |              | |
-| Daten von API-Aufrufen sammeln | boolean | true     | Statistik der API-Aufrufe in einem Medienobjekt |
+| Daten von API-Aufrufen sammeln | boolean | true     | Statistik der API-Aufrufe in einem Medienobjekt _[1]_ |
+
+_[1]_: Panel _Protokollierung und Debug_: hier stehen auch die Schaltflächen zum Anzeigen bzw. Löschen der API-Aufruf-Statistik (sofern aktiviert) sowie zum befristeten unmaskierten Anzeigen von Zugangsdaten/Token im Debug (Fehlersuche).
 
 #### Aktionen
 
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
 | Zugriff testen             | Test der Zugangsdaten und Ausgabe der in der Cloud vorhandenen Geräte |
-| Token löschen              | Experten-Bereich: gespeichertes Token verwerfen, beim nächsten Zugriff erfolgt eine neue Anmeldung |
+| Experten-Bereich           | Token löschen (gespeichertes Token verwerfen, beim nächsten Zugriff erfolgt eine neue Anmeldung), Modul-Informationen, Ressourcenverbrauch |
 
-Passwort, Token, Cookies und Anmelde-Codes werden im Debug maskiert ausgegeben; im Panel _Information_ kann die unmaskierte Ausgabe für eine begrenzte Dauer eingeschaltet werden.
+Passwort, Token, Cookies und Anmelde-Codes werden im Debug maskiert ausgegeben; im Panel _Protokollierung und Debug_ kann die unmaskierte Ausgabe für eine begrenzte Dauer eingeschaltet werden.
 
 
 ### Panasonic Comfort Cloud Konfigurator
 
 | Eigenschaft               | Typ     | Standardwert | Beschreibung |
 | :------------------------ | :------ | :----------- | :----------- |
-| Kategorie                 | integer | 0            | Kategorie zu Anlage von Instanzen _[1]_ |
+| Kategorie                 | integer | 0            | Kategorie zu Anlage von Instanzen _[2]_ |
 
-_[1]_: nur bis IPS-Version 7 vorhanden, danach ist eine Einstellmöglichkeit Bestandteil des Standard-Konfigurators
+_[2]_: nur bis IPS-Version 7 vorhanden, danach ist eine Einstellmöglichkeit Bestandteil des Standard-Konfigurators
+
+#### Aktionen
+
+| Bezeichnung                | Beschreibung |
+| :------------------------- | :----------- |
+| Experten-Bereich           | Modul-Informationen, Ressourcenverbrauch |
 
 ### Panasonic Comfort Cloud Gerät
 
@@ -129,17 +137,24 @@ _[1]_: nur bis IPS-Version 7 vorhanden, danach ist eine Einstellmöglichkeit Bes
 | Aktualisierung bei kurzer Aktion nach | integer | 3 | Wartezeit in Sekunden bis zum Abruf nach einer Aktion |
 | Aktualisierung bei langer Aktion nach | integer | 4 | Wartezeit in Sekunden bis zum Abruf nach dem Ein-/Ausschalten |
 |                           |         |              | |
-| Meldung erzeugen wenn der Gateway inaktiv ist | boolean | true | Meldung im Log, wenn der I/O nicht aktiv ist |
+| Darstellungen statt Variablenprofilen verwenden | boolean | _[3]_ | ab Symcon 9.0 _[3]_ |
+| Meldung erzeugen wenn der Gateway inaktiv ist | boolean | true | Meldung im Log, wenn der I/O nicht aktiv ist (Panel _Protokollierung und Debug_) |
+
+_[3]_: Darstellungen statt Variablenprofilen<br>
+Variablen erhalten statt der Variablenprofile eine Darstellung (Ein/Aus als _Schalter_ mit Klimagerät-Symbol, Solltemperatur als _Schieberegler_ mit Temperatur-Farbverlauf, übrige Einstellungen als _Aufzählung_, sonst _Wertanzeige_), ebenso die Variablen mit Standardprofilen (`~UnixTimestamp`). Ist das Gerät ausgeschaltet, sind die Einstellungen nicht bedienbar und werden als _Wertanzeige_ dargestellt.
+Bei Darstellungen legt das Modul keine Variablenprofile an; vorhandene bleiben erhalten und lassen sich im Experten-Bereich mit „Nicht mehr benutzte Variablenprofile löschen“ entfernen (nur Profile, die keine Variable mehr verwendet; Verwendung z. B. in Skripten wird nicht geprüft).
+Voreinstellung: bei einer neu angelegten Instanz Darstellungen, bei bestehenden Instanzen weiterhin Variablenprofile. Eine eigene Darstellung bzw. ein eigenes Profil an einer Variable hat Vorrang.
 
 #### Aktionen
 
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
 | Aktualisiere Status        | Datenabruf aus der Panasonic Comfort Cloud |
+| Experten-Bereich           | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen, Modul-Informationen, Ressourcenverbrauch |
 
 ### Variablenprofile
 
-Es werden folgende Variablenprofile angelegt:
+Es werden folgende Variablenprofile angelegt (nur ohne Darstellungen, s. _[3]_):
 * Boolean<br>
 PanasonicCloud.Operate
 
