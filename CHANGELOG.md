@@ -1,6 +1,6 @@
 # Versions-Historie
 
-- 3.1 @ 16.12.2026 15:04
+- 3.1 @ 17.12.2026 08:26
   - Neu: optional Darstellungen statt Variablenprofilen (ab Symcon 9.0; Voreinstellung bei neuen Instanzen); bei Darstellungen werden keine Variablenprofile mehr angelegt, nicht mehr benutzte lassen sich im Experten-Bereich löschen
   - Änderung: Konfigurationsformular: Panel „Protokollierung und Debug“ (API-Aufrufe sammeln, Meldung bei inaktivem Gateway, Zugangsdaten unmaskiert anzeigen), Modul-Informationen und Ressourcenverbrauch im Experten-Bereich, Version in der Kopfzeile
   - Änderung: Variablenprofile werden nur noch von der Geräte-Instanz und erst beim Übernehmen der Konfiguration angelegt
@@ -12,6 +12,7 @@
     - Darstellungen: negative Werte in roter Schrift, Wertanzeige mit Abstufung der Einheit
     - Darstellungen: bei abgeschaltetem Gerät (ohne Aktion) Wertanzeige mit Text statt Aufzählung
     - ApiCallCollect(): wechselnde Zahlen im Fehlertext von curl vereinheitlicht
+    - Prüfung von Werten gegen die Profil-Definition auch ohne angelegtes Variablenprofil
 
 - 3.0 @ 07.12.2026 12:50
   - Änderung: Unterstützung der Aquarea-Wärmepumpen (Aquarea Smart Cloud) entfernt – sie hat nie zuverlässig funktioniert.
