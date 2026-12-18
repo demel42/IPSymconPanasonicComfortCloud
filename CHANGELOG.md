@@ -1,11 +1,12 @@
 # Versions-Historie
 
-- 3.1 @ 17.12.2026 08:26
+- 3.1 @ 18.12.2026 15:00
   - Neu: optional Darstellungen statt Variablenprofilen (ab Symcon 9.0; Voreinstellung bei neuen Instanzen); bei Darstellungen werden keine Variablenprofile mehr angelegt, nicht mehr benutzte lassen sich im Experten-Bereich löschen
   - Änderung: Konfigurationsformular: Panel „Protokollierung und Debug“ (API-Aufrufe sammeln, Meldung bei inaktivem Gateway, Zugangsdaten unmaskiert anzeigen), Modul-Informationen und Ressourcenverbrauch im Experten-Bereich, Version in der Kopfzeile
   - Änderung: Variablenprofile werden nur noch von der Geräte-Instanz und erst beim Übernehmen der Konfiguration angelegt
   - Änderung: Symbole für Lüftergeschwindigkeit und vertikale Luftstromrichtung (auch je Richtung); bestehende Variablenprofile werden nicht geändert (ggf. im Experten-Bereich erneut einrichten)
   - Änderung: Mindestversion Symcon 8.0
+  - Änderung: Voreinstellung „Darstellungen statt Variablenprofilen“ jetzt über `Migrate()`: bestehende Instanzen behalten beim Update verlässlich die Variablenprofile, neue Instanzen erhalten Darstellungen
   - update submodule CommonStubs
     - Darstellungen statt Variablenprofilen
     - Formular: Panel „Protokollierung und Debug“, Modul-Informationen als Dialog und auch im Debug
@@ -13,6 +14,10 @@
     - Darstellungen: bei abgeschaltetem Gerät (ohne Aktion) Wertanzeige mit Text statt Aufzählung
     - ApiCallCollect(): wechselnde Zahlen im Fehlertext von curl vereinheitlicht
     - Prüfung von Werten gegen die Profil-Definition auch ohne angelegtes Variablenprofil
+    - Darstellungen: Hilfsfunktion für eine Dauer mit Abstufung der Zeiteinheit
+    - Darstellungen: bei Einheit dBm keine rote Schrift für negative Werte
+    - Darstellungen: Hilfsfunktion für eine Datenrate mit Abstufung der Einheit
+    - bestehende Instanzen behalten beim Update die Variablenprofile (über `Migrate()`)
 
 - 3.0 @ 07.12.2026 12:50
   - Änderung: Unterstützung der Aquarea-Wärmepumpen (Aquarea Smart Cloud) entfernt – sie hat nie zuverlässig funktioniert.
