@@ -4,9 +4,9 @@
 	"author": "Ch. Damsky",
 	"url": "https://github.com/demel42/IPSymconPanasonicComfortCloud.git",
 	"compatibility": {
-		"version": "8.0"
+		"version": "8.2"
 	},
-	"version": "3.1",
-	"build": 111,
-	"date": 1797602456
+	"version": "4.0",
+	"build": 112,
+	"date": 1797762381
 }

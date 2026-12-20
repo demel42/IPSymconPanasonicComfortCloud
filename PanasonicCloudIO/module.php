@@ -5,7 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../libs/common.php';
 require_once __DIR__ . '/../libs/local.php';
 
-class PanasonicCloudIO extends IPSModule
+class PanasonicCloudIO extends IPSModuleStrict
 {
     use PanasonicCloud\StubsCommonLib;
     use PanasonicCloudLocalLib;
@@ -50,7 +50,7 @@ class PanasonicCloudIO extends IPSModule
 
     private $SemaphoreID;
 
-    public function __construct(string $InstanceID)
+    public function __construct(int $InstanceID)
     {
         parent::__construct($InstanceID);
 
@@ -63,7 +63,7 @@ class PanasonicCloudIO extends IPSModule
         $this->CommonDestruct();
     }
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
 
@@ -83,12 +83,12 @@ class PanasonicCloudIO extends IPSModule
         $this->RegisterMessage(0, IPS_KERNELMESSAGE);
     }
 
-    public function MessageSink($timestamp, $senderID, $message, $data)
+    public function MessageSink(int $timestamp, int $senderID, int $message, array $data): void
     {
         parent::MessageSink($timestamp, $senderID, $message, $data);
     }
 
-    private function CheckModuleConfiguration()
+    private function CheckModuleConfiguration(): array
     {
         $r = [];
 
@@ -106,7 +106,7 @@ class PanasonicCloudIO extends IPSModule
         return $r;
     }
 
-    private function CheckModuleUpdate(array $oldInfo, array $newInfo)
+    private function CheckModuleUpdate(array $oldInfo, array $newInfo): array
     {
         $r = [];
 
@@ -117,7 +117,7 @@ class PanasonicCloudIO extends IPSModule
         return $r;
     }
 
-    private function CompleteModuleUpdate(array $oldInfo, array $newInfo)
+    private function CompleteModuleUpdate(array $oldInfo, array $newInfo): string
     {
         if ($this->version2num($oldInfo) < $this->version2num('3.0')) {
             $profiles = [
@@ -137,7 +137,7 @@ class PanasonicCloudIO extends IPSModule
         return '';
     }
 
-    public function ApplyChanges()
+    public function ApplyChanges(): void
     {
         parent::ApplyChanges();
 
@@ -262,7 +262,7 @@ class PanasonicCloudIO extends IPSModule
         return $r;
     }
 
-    public function RequestAction($ident, $value)
+    public function RequestAction(string $ident, mixed $value): void
     {
         if ($this->LocalRequestAction($ident, $value)) {
             return;
@@ -307,17 +307,22 @@ class PanasonicCloudIO extends IPSModule
     protected function SendData($data)
     {
         $this->SendDebug(__FUNCTION__, $this->MaskDebug('data=' . print_r($data, true)), 0);
-        $this->SendDataToChildren(json_encode(['DataID' => '{FE8D32D1-6A63-D55B-FC77-8C34A637A5E0}', 'Buffer' => $data]));
+        $this->CommonSendDataToChildren(['DataID' => '{FE8D32D1-6A63-D55B-FC77-8C34A637A5E0}', 'Buffer' => $data]);
     }
 
-    public function ForwardData($data)
+    public function ForwardData(string $data): string
+    {
+        return $this->DataFlowEncodeResult($this->ProcessForwardData($data));
+    }
+
+    private function ProcessForwardData(string $data): string
     {
         if ($this->CheckStatus() == self::$STATUS_INVALID) {
             $this->SendDebug(__FUNCTION__, $this->GetStatusText() . ' => skip', 0);
-            return;
+            return '';
         }
 
-        $jdata = json_decode($data, true);
+        $jdata = $this->DataFlowDecode($data);
         $this->SendDebug(__FUNCTION__, $this->MaskDebug('data=' . print_r($jdata, true)), 0);
 
         $callerID = $jdata['CallerID'];
@@ -1436,7 +1441,7 @@ class PanasonicCloudIO extends IPSModule
         return $jtoken['client_id'] ?? false;
     }
 
-    private function TestAccount()
+    private function TestAccount(): void
     {
         if ($this->CheckStatus() == self::$STATUS_INVALID) {
             $this->SendDebug(__FUNCTION__, $this->GetStatusText() . ' => skip', 0);
@@ -1485,7 +1490,7 @@ class PanasonicCloudIO extends IPSModule
         $this->PopupMessage($msg);
     }
 
-    private function GetGroups()
+    private function GetGroups(): false|string
     {
         $access_token = $this->GetAccessToken_CC();
         if ($access_token == false) {
@@ -1515,7 +1520,7 @@ class PanasonicCloudIO extends IPSModule
         return json_encode($groups);
     }
 
-    private function GetDeviceStatus(string $guid, bool $now)
+    private function GetDeviceStatus(string $guid, bool $now): false|string
     {
         $access_token = $this->GetAccessToken_CC();
         if ($access_token == false) {
@@ -1544,7 +1549,7 @@ class PanasonicCloudIO extends IPSModule
         return json_encode($jdata);
     }
 
-    private function ControlDevice(string $guid, string $parameters)
+    private function ControlDevice(string $guid, string $parameters): false|string
     {
         $access_token = $this->GetAccessToken_CC();
         if ($access_token == false) {
@@ -1578,7 +1583,7 @@ class PanasonicCloudIO extends IPSModule
         return json_encode($jdata);
     }
 
-    private function GetDeviceHistory(string $guid, int $dataMode, int $tstamp)
+    private function GetDeviceHistory(string $guid, int $dataMode, int $tstamp): false|string
     {
         $access_token = $this->GetAccessToken_CC();
         if ($access_token == false) {

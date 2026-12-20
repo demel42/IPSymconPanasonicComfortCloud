@@ -5,12 +5,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../libs/common.php';
 require_once __DIR__ . '/../libs/local.php';
 
-class PanasonicCloudConfig extends IPSModule
+class PanasonicCloudConfig extends IPSModuleStrict
 {
     use PanasonicCloud\StubsCommonLib;
     use PanasonicCloudLocalLib;
 
-    public function __construct(string $InstanceID)
+    public function __construct(int $InstanceID)
     {
         parent::__construct($InstanceID);
 
@@ -22,7 +22,7 @@ class PanasonicCloudConfig extends IPSModule
         $this->CommonDestruct();
     }
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
 
@@ -33,11 +33,14 @@ class PanasonicCloudConfig extends IPSModule
         $this->RegisterAttributeString('UpdateInfo', json_encode([]));
         $this->RegisterAttributeString('ModuleStats', json_encode([]));
         $this->RegisterAttributeString('DataCache', json_encode([]));
-
-        $this->ConnectParent('{FA9B3ACC-2056-06B5-4DA6-0C7D375A89FB}');
     }
 
-    public function ApplyChanges()
+    public function GetCompatibleParents(): string
+    {
+        return '{"type": "connect", "moduleIDs": ["{FA9B3ACC-2056-06B5-4DA6-0C7D375A89FB}"]}';
+    }
+
+    public function ApplyChanges(): void
     {
         parent::ApplyChanges();
 
@@ -67,7 +70,7 @@ class PanasonicCloudConfig extends IPSModule
         $this->MaintainStatus(IS_ACTIVE);
     }
 
-    private function getConfiguratorValues()
+    private function getConfiguratorValues(): array
     {
         $entries = [];
 
@@ -98,7 +101,7 @@ class PanasonicCloudConfig extends IPSModule
                 'CallerID' => $this->InstanceID,
                 'Function' => 'GetGroups'
             ];
-            $data = $this->SendDataToParent(json_encode($sdata));
+            $data = $this->CommonSendDataToParent($sdata);
             $groups = @json_decode($data, true);
             $this->SendDebug(__FUNCTION__, 'groups=' . print_r($groups, true), 0);
             if (is_array($groups)) {
@@ -299,7 +302,7 @@ class PanasonicCloudConfig extends IPSModule
         return $formActions;
     }
 
-    public function RequestAction($ident, $value)
+    public function RequestAction(string $ident, mixed $value): void
     {
         if ($this->CommonRequestAction($ident, $value)) {
             return;

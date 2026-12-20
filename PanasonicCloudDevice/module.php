@@ -5,12 +5,12 @@ declare(strict_types=1);
 require_once __DIR__ . '/../libs/common.php';
 require_once __DIR__ . '/../libs/local.php';
 
-class PanasonicCloudDevice extends IPSModule
+class PanasonicCloudDevice extends IPSModuleStrict
 {
     use PanasonicCloud\StubsCommonLib;
     use PanasonicCloudLocalLib;
 
-    public function __construct(string $InstanceID)
+    public function __construct(int $InstanceID)
     {
         parent::__construct($InstanceID);
 
@@ -25,7 +25,7 @@ class PanasonicCloudDevice extends IPSModule
     public static $AIRFLOW_SWING_UD = 0;
     public static $AIRFLOW_SWING_UD_LR = 1;
 
-    public function Create()
+    public function Create(): void
     {
         parent::Create();
 
@@ -55,14 +55,17 @@ class PanasonicCloudDevice extends IPSModule
         $this->RegisterAttributeString('UpdateInfo', json_encode([]));
         $this->RegisterAttributeString('ModuleStats', json_encode([]));
 
-        $this->ConnectParent('{FA9B3ACC-2056-06B5-4DA6-0C7D375A89FB}');
-
         $this->RegisterTimer('UpdateStatus', 0, 'IPS_RequestAction(' . $this->InstanceID . ', "UpdateStatus", "");');
 
         $this->RegisterMessage(0, IPS_KERNELMESSAGE);
     }
 
-    public function Migrate($JSONData)
+    public function GetCompatibleParents(): string
+    {
+        return '{"type": "connect", "moduleIDs": ["{FA9B3ACC-2056-06B5-4DA6-0C7D375A89FB}"]}';
+    }
+
+    public function Migrate(string $JSONData): string
     {
         parent::Migrate($JSONData);
 
@@ -74,7 +77,7 @@ class PanasonicCloudDevice extends IPSModule
         return $changed ? $this->MigrateEncode($data) : '';
     }
 
-    public function MessageSink($timeStamp, $senderID, $message, $data)
+    public function MessageSink(int $timeStamp, int $senderID, int $message, array $data): void
     {
         parent::MessageSink($timeStamp, $senderID, $message, $data);
 
@@ -86,7 +89,7 @@ class PanasonicCloudDevice extends IPSModule
         }
     }
 
-    private function CheckModuleConfiguration()
+    private function CheckModuleConfiguration(): array
     {
         $r = [];
 
@@ -105,7 +108,7 @@ class PanasonicCloudDevice extends IPSModule
         return $r;
     }
 
-    private function CheckModuleUpdate(array $oldInfo, array $newInfo)
+    private function CheckModuleUpdate(array $oldInfo, array $newInfo): array
     {
         $r = [];
 
@@ -132,7 +135,7 @@ class PanasonicCloudDevice extends IPSModule
         return $r;
     }
 
-    private function CompleteModuleUpdate(array $oldInfo, array $newInfo)
+    private function CompleteModuleUpdate(array $oldInfo, array $newInfo): string
     {
         if ($this->version2num($oldInfo) < $this->version2num('1.6')) {
             $this->UnregisterVariable('AirflowDirection');
@@ -188,7 +191,7 @@ class PanasonicCloudDevice extends IPSModule
         return '';
     }
 
-    public function ApplyChanges()
+    public function ApplyChanges(): void
     {
         parent::ApplyChanges();
 
@@ -457,7 +460,7 @@ class PanasonicCloudDevice extends IPSModule
         return $formActions;
     }
 
-    private function SetUpdateInterval(?int $sec = null)
+    private function SetUpdateInterval(?int $sec = null): void
     {
         if (is_null($sec)) {
             $sec = $this->ReadAttributeString('external_update_interval');
@@ -468,17 +471,17 @@ class PanasonicCloudDevice extends IPSModule
         $this->MaintainTimer('UpdateStatus', $sec * 1000);
     }
 
-    public function OverwriteUpdateInterval(?int $sec = null)
+    public function OverwriteUpdateInterval(?int $sec = null): void
     {
         if (is_null($sec)) {
             $this->WriteAttributeString('external_update_interval', '');
         } else {
-            $this->WriteAttributeString('external_update_interval', $sec);
+            $this->WriteAttributeString('external_update_interval', (string) $sec);
         }
         $this->SetUpdateInterval($sec);
     }
 
-    private function UpdateStatus()
+    private function UpdateStatus(): void
     {
         if ($this->CheckStatus() == self::$STATUS_INVALID) {
             $this->SendDebug(__FUNCTION__, $this->GetStatusText() . ' => skip', 0);
@@ -507,7 +510,7 @@ class PanasonicCloudDevice extends IPSModule
             'Now'      => true,
         ];
         $this->SendDebug(__FUNCTION__, 'SendDataToParent(' . print_r($sdata, true) . ')', 0);
-        $data = $this->SendDataToParent(json_encode($sdata));
+        $data = $this->CommonSendDataToParent($sdata);
         $jdata = @json_decode((string) $data, true);
         $this->SendDebug(__FUNCTION__, 'jdata=' . print_r($jdata, true), 0);
         if (is_array($jdata) == false) {
@@ -684,7 +687,7 @@ class PanasonicCloudDevice extends IPSModule
                 'Timestamp' => time(),
             ];
             $this->SendDebug(__FUNCTION__, 'SendDataToParent(' . print_r($sdata, true) . ')', 0);
-            $data = $this->SendDataToParent(json_encode($sdata));
+            $data = $this->CommonSendDataToParent($sdata);
             $jdata = @json_decode((string) $data, true);
             $this->SendDebug(__FUNCTION__, 'jdata=' . print_r($jdata, true), 0);
             if (is_array($jdata)) {
@@ -719,7 +722,7 @@ class PanasonicCloudDevice extends IPSModule
         return $r;
     }
 
-    public function RequestAction($ident, $value)
+    public function RequestAction(string $ident, mixed $value): void
     {
         if ($this->LocalRequestAction($ident, $value)) {
             return;
@@ -776,12 +779,12 @@ class PanasonicCloudDevice extends IPSModule
         }
     }
 
-    private function CheckAction($func, $verbose)
+    private function CheckAction($func, $verbose): bool
     {
         return true;
     }
 
-    private function AdjustActions()
+    private function AdjustActions(): void
     {
         $chg = false;
 
@@ -914,7 +917,7 @@ class PanasonicCloudDevice extends IPSModule
         return $this->ControlDevice(__FUNCTION__, $parameters);
     }
 
-    public function SetTargetTemperature(float $value)
+    public function SetTargetTemperature(float $value): bool
     {
         if ($this->CheckAction(__FUNCTION__, true) == false) {
             return false;
@@ -1090,7 +1093,7 @@ class PanasonicCloudDevice extends IPSModule
             'Parameters' => json_encode($parameters),
         ];
         $this->SendDebug(__FUNCTION__, 'SendDataToParent(' . print_r($sdata, true) . ')', 0);
-        $data = $this->SendDataToParent(json_encode($sdata));
+        $data = $this->CommonSendDataToParent($sdata);
         $jdata = @json_decode((string) $data, true);
         $this->SendDebug(__FUNCTION__, 'jdata=' . print_r($jdata, true), 0);
 
