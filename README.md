@@ -87,7 +87,7 @@ Aktualisierungsintervall (in Sekunden) abweichend von der Konfiguration setzen, 
 | Instanz deaktivieren      | boolean  | false        | Instanz temporär deaktivieren |
 |                           |          |              | |
 | Benutzerkennung           | string   |              | Kennung der Panaonic Confort Cloud |
-| Kennwort                  | string   |              | Passwort der Panaonic Confort Cloud |
+| Kennwort                  | string   |              | Passwort der Panasonic Comfort Cloud; verdeckt, mit _einblenden_ lesbar |
 |                           |          |              | |
 | Daten von API-Aufrufen sammeln | boolean | true     | Statistik der API-Aufrufe in einem Medienobjekt _[1]_ |
 
@@ -98,7 +98,8 @@ _[1]_: Panel _Protokollierung und Debug_: hier stehen auch die Schaltflächen zu
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
 | Zugriff testen             | Test der Zugangsdaten und Ausgabe der in der Cloud vorhandenen Geräte |
-| Experten-Bereich           | Token löschen (gespeichertes Token verwerfen, beim nächsten Zugriff erfolgt eine neue Anmeldung), Modul-Informationen, Ressourcenverbrauch |
+| Experten-Bereich           | Token löschen (gespeichertes Token verwerfen, beim nächsten Zugriff erfolgt eine neue Anmeldung) |
+| Modul-Informationen, Ressourcenverbrauch | Panel _Protokollierung und Debug_ |
 
 Passwort, Token, Cookies und Anmelde-Codes werden im Debug maskiert ausgegeben; im Panel _Protokollierung und Debug_ kann die unmaskierte Ausgabe für eine begrenzte Dauer eingeschaltet werden.
 
@@ -115,7 +116,7 @@ _[2]_: nur bis IPS-Version 7 vorhanden, danach ist eine Einstellmöglichkeit Bes
 
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
-| Experten-Bereich           | Modul-Informationen, Ressourcenverbrauch |
+| Modul-Informationen, Ressourcenverbrauch | Panel _Protokollierung und Debug_ |
 
 ### Panasonic Comfort Cloud Gerät
 
@@ -152,7 +153,8 @@ Voreinstellung: bei einer neu angelegten Instanz Darstellungen, bei bestehenden 
 | Bezeichnung                | Beschreibung |
 | :------------------------- | :----------- |
 | Aktualisiere Status        | Datenabruf aus der Panasonic Comfort Cloud |
-| Experten-Bereich           | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen, Modul-Informationen, Ressourcenverbrauch |
+| Experten-Bereich           | Variablenprofile erneut einrichten bzw. nicht mehr benutzte löschen |
+| Modul-Informationen, Ressourcenverbrauch | Panel _Protokollierung und Debug_ |
 
 ### Variablenprofile
 

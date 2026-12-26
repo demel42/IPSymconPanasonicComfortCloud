@@ -159,7 +159,7 @@ trait PanasonicCloudLocalLib
                     ['Wert' => self::$FAN_SPEED_AUTO, 'Name' => $this->Translate('Automatic'), 'Farbe' => -1],
                     ['Wert' => self::$FAN_SPEED_LOW, 'Name' => $this->Translate('Low'), 'Farbe' => -1],
                     ['Wert' => self::$FAN_SPEED_LOW_MIN, 'Name' => $this->Translate('Low middle'), 'Farbe' => -1],
-                    ['Wert' => self::$FAN_SPEED_MID, 'Name' => $this->Translate('Middle'), 'Farbe' => -1],
+                    ['Wert' => self::$FAN_SPEED_MID, 'Name' => $this->Translate('Medium'), 'Farbe' => -1],
                     ['Wert' => self::$FAN_SPEED_HIGH_MID, 'Name' => $this->Translate('High middle'), 'Farbe' => -1],
                     ['Wert' => self::$FAN_SPEED_HIGH, 'Name' => $this->Translate('High'), 'Farbe' => -1],
                 ];

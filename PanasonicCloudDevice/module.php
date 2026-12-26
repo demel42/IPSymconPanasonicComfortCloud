@@ -119,7 +119,7 @@ class PanasonicCloudDevice extends IPSModuleStrict
 
         if ($this->version2num($oldInfo) < $this->version2num('1.6.1')) {
             $r[] = $this->Translate('Delete unused variable \'AirflowAutoMode\'');
-            $r[] = $this->Translate('Delete unused variableprofile \'PanasonicCloud.AirflowAutoMode_0\', \'PanasonicCloud.AirflowAutoMode_1\'');
+            $r[] = $this->Translate('Delete unused variableprofiles \'PanasonicCloud.AirflowAutoMode_0\', \'PanasonicCloud.AirflowAutoMode_1\'');
             $r[] = $this->Translate('Adjust variableprofiles \'PanasonicCloud.AirflowVertical\', \'PanasonicCloud.AirflowHorizontal\'');
         }
 
@@ -440,7 +440,6 @@ class PanasonicCloudDevice extends IPSModuleStrict
             'expanded'  => false,
             'items'     => [
                 $this->GetInstallVarProfilesFormItem(),
-                $this->GetInformationFormItem(),
             ],
         ];
 

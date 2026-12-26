@@ -3,11 +3,11 @@
 		"de": {
 			"Panasonic ComfortCloud I/O": "Panasonic ComfortCloud I/O",
 
-			"__function__": "CheckConfiguration",
+			"__function: CheckConfiguration__": "",
 			"Username must be specified": "Benutzerkennung muss angegeben sein",
 			"Password must be specified": "Passwort muss angegeben sein",
 
-			"__function__": "CheckModuleUpdate",
+			"__function: CheckModuleUpdate__": "",
 			"Delete unused variableprofiles of the Aquarea Smart Cloud ('PanasonicCloud.*_ASC')":
 				"Unbenutzte Variablenprofile der Aquarea Smart Cloud ('PanasonicCloud.*_ASC') löschen",
 
@@ -28,7 +28,7 @@
 			"Test access": "Zugriff testen",
 			"Clear token": "Token löschen",
 
-			"__function__": "TestAccess",
+			"__function: TestAccess__": "",
 			"Invalid login-data at Panasonic Comfort Cloud": "Ungültige Anmeldedaten zu Panasonic Comfort Cloud",
 			"Unable to get group list": "Gruppenliste kann nicht abgerufen werden",
 			"valid account-data": "gültige Zugangsdaten",

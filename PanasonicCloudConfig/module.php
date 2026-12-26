@@ -242,7 +242,7 @@ class PanasonicCloudConfig extends IPSModuleStrict
             'type'     => 'Configurator',
             'name'     => 'devices',
             'caption'  => 'Devices',
-            'rowCount' => count($entries),
+            'rowCount' => $this->FormRowCount($entries),
             'add'      => false,
             'delete'   => false,
             'columns'  => [
@@ -272,6 +272,8 @@ class PanasonicCloudConfig extends IPSModuleStrict
         ];
         $formElements[] = $this->GetRefreshDataCacheFormAction();
 
+        $formElements = array_merge($formElements, $this->GetLoggingDebugFormElements());
+
         return $formElements;
     }
 
@@ -287,15 +289,6 @@ class PanasonicCloudConfig extends IPSModuleStrict
 
             return $formActions;
         }
-
-        $formActions[] = [
-            'type'     => 'ExpansionPanel',
-            'caption'  => 'Expert area',
-            'expanded' => false,
-            'items'    => [
-                $this->GetInformationFormItem(),
-            ],
-        ];
 
         $formActions[] = $this->GetReferencesFormAction();
 

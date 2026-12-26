@@ -1,36 +1,36 @@
 {
 	"translations": {
 		"de": {
-			"__function__": "DeviceTypeMapping",
+			"__function: DeviceTypeMapping__": "",
 			"Air conditioner (chest unit)": "Klimaanlage (Truhengerät)",
 			"Air conditioner (wall unit)": "Klimaanlage (Wandgerät)",
 			"Unknown type": "Unbekannter Typ",
 
-			"__variableprofile__": "PanasonicCloud.Operate",
+			"__variableprofile: PanasonicCloud.Operate__": "",
 			"Off": "Aus",
 			"On": "Ein",
 
-			"__variableprofile__": "PanasonicCloud.OperationMode",
+			"__variableprofile: PanasonicCloud.OperationMode__": "",
 			"Automatic": "Automatisch",
 			"Dry": "Trocknen",
 			"Cool": "Kühlen",
 			"Heat": "Heizen",
 			"Fan": "Lüften",
 
-			"__variableprofile__": "PanasonicCloud.EcoMode",
+			"__variableprofile: PanasonicCloud.EcoMode__": "",
 			"Automatic": "Automatisch",
 			"Powerful": "Leistungsstark",
 			"Quiet": "Ruhig",
 
-			"__variableprofile__": "PanasonicCloud.FanSpeed",
+			"__variableprofile: PanasonicCloud.FanSpeed__": "",
 			"Automatic": "Automatisch",
 			"Low": "Gering",
 			"Low middle": "Niedrig",
-			"Middle": "Mittel",
+			"Medium": "Mittel",
 			"High middle": "Hoch",
 			"High": "Maximal",
 
-			"__variableprofile__": "PanasonicCloud.AirSwingVertical",
+			"__variableprofile: PanasonicCloud.AirSwingVertical__": "",
 			"Automatic": "Automatisch",
 			"Up": "Oben",
 			"Down": "Unten",
@@ -39,7 +39,7 @@
 			"Down middle": "Halb unten",
 			"In motion": "Dauerhaft bewegen",
 
-			"__variableprofile__": "PanasonicCloud.AirSwingHorizontal",
+			"__variableprofile: PanasonicCloud.AirSwingHorizontal__": "",
 			"Automatic": "Automatisch",
 			"Left": "Links",
 			"Right": "Rechts",
@@ -47,7 +47,7 @@
 			"Right middle": "Halb rechts",
 			"Left middle": "Halb links",
 
-			"__variableprofile__": "PanasonicCloud.NanoeMode",
+			"__variableprofile: PanasonicCloud.NanoeMode__": "",
 			"Unavail": "Nicht verfügbar",
 			"Off": "Aus",
 			"On": "Ein",
